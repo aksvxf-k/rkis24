@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Программирование в среде JavaScript</title>
+</head>
+<body>
+	<header>
+		<h1 align="center">Список заказов</h1>
+	</header>
+	<form action="target.html" method="get">
+		<Label for="orderNumber">Номер заказа:</Label>
+		<input id="orderNumber" name="order" type="search">
+		<button type="submit">Найти</button>
+		<a href="target.html">Сбросить</a> 
+	</form>
+	<div id="con"></div>
+
+	<script>			
+
+				const savedOrders = JSON.parse(localStorage.getItem('orders') || '[]');
+		const container = document.getElementById('con');
+		const searchNumber = new URLSearchParams (location.search)
+		.get ('order')?.trim().toLowerCase () || '';
+		document.getElementById('orderNumber').value = searchNumber;
+		const filteredOrders = savedOrders.filter(item => item.order.num.toLowerCase().includes(searchNumber));
+		if (searchNumber && filteredOrders.length === 0) {
+			container.textContent = 'Такого нет((';
+		}
+
+		const labels = { articul:'Артикул', name:'Название', brand:'Бренд', firm:'Фирма', color:'Цвет', season:'Сезон', gpu:'Видеокарта', cpu:'Процессор', cpu_cores:'Количество ядер процессора', ram:'Оперативная память', diagonal:'Диагональ', model:'Модель', matrix:'Матрица', frequency:'Частота', perm:'Разрешение', price:'Цена', image:'Изображение' };
+		function addLine(parent, text, bold=false) {
+			const line = document.createElement('div');
+			if (bold) { const value = document.createElement('strong'); value.textContent = text; line.appendChild(value); }
+			else line.textContent = text;
+			parent.appendChild(line);
+		}
+		filteredOrders.forEach((item, orderIndex) => {
+			const {user, order, products} = item;
+			const block = document.createElement('section');
+			const name = document.createElement('h3'); name.textContent = `${user.surname} ${user.name}`; block.appendChild(name);
+			addLine(block, `e-mail: ${user.email}`, true);
+			addLine(block, `тел. ${user.phone}`, true);
+			addLine(block, `Номер заказа: ${order.num} от ${order.order_date}`);
+			addLine(block, `Цена: ${order.total_price} (скидка - ${order.discount}) (у.е.)`);
+			addLine(block, `Тип доставки: ${order.delivery_type}`);
+			addLine(block, `Адрес: г. ${order.adress.city}, ${order.adress.street}, ${order.adress.house}`);
+			products.forEach((product, productIndex) => {
+				if (productIndex) block.appendChild(document.createElement('hr'));
+				Object.entries(product).forEach(([key, value]) => {
+					if (key === 'category') return;
+					addLine(block, `${labels[key] || key}: ${value}${key === 'price' ? ' (у.е.)' : ''}`, true);
+				});
+			});
+			container.appendChild(block);
+			if (orderIndex < filteredOrders.length - 1) container.appendChild(document.createElement('hr'));
+		});
+
+	</script>
+
+	<footer align="center">
+		<h3>Добро пожаловать</h3>
+		<a href="https://v1svaldis.dev" target="_blank">v1svaldis.dev</a>
+	</footer>
+</body>
+</html>

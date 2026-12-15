@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+	<title>Программирование в среде JavaScript</title>
+	<script src="orders.js"></script>
+</head>
+<body>
+	<header>
+		<h1 align="center">Массивы и коллекции</h1>
+	</header>
+
+	<script>	
+		
+				const ordersForDisplay = orders.filter(item => item.order.num !== '2341/4');
+		localStorage.setItem('orders', JSON.stringify(ordersForDisplay));
+		
+		const targetLink = document.createElement('a');
+		targetLink.href = 'target.html';
+		targetLink.textContent = 'Переход на страницу target.html';
+		document.currentScript.insertAdjacentElement('afterend', targetLink);
+	
+	</script>
+
+	<footer align="center">
+		<h3>Добро пожаловать</h3>
+		<a href="https://v1svladis.dev" target="_blank">v1svladis.dev</a>
+	</footer>
+</body>
+</html>
